@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savior Consulting Group — Louisville, KY</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white:   #FFFFFF;
+      --off:     #F9FAFB;
+      --off2:    #F1F5F9;
+      --blue:    #1D4ED8;
+      --blue2:   #2563EB;
+      --blue-lt: #EFF6FF;
+      --navy:    #0F172A;
+      --dark:    #1E293B;
+      --muted:   #64748B;
+      --border:  #E2E8F0;
+      --sky:     #3B82F6;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--navy); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.05rem; font-weight: 800; color: var(--navy); letter-spacing: 0.01em; }
+    .logo span { color: var(--blue2); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--blue2); color: #fff; padding: 0.65rem 1.5rem;
+      border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--sky); }
+
+    /* HERO — white dominant, large type */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; overflow: hidden;
+    }
+    .hero-left { padding: 10rem 3rem 5rem 5rem; }
+    .hero-location {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--blue-lt); color: var(--blue2);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: 20px; margin-bottom: 2rem;
+    }
+    .hero-h1 {
+      font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+      font-weight: 900; line-height: 1.08;
+      letter-spacing: -0.03em; margin-bottom: 1.5rem;
+      color: var(--navy);
+    }
+    .hero-h1 .blue { color: var(--blue2); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); line-height: 1.75;
+      max-width: 480px; margin-bottom: 2.75rem;
+    }
+    .hero-actions { display: flex; gap: 0.875rem; flex-wrap: wrap; align-items: center; }
+    .btn-solid {
+      background: var(--blue2); color: #fff; padding: 1rem 2.25rem;
+      border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-solid:hover { background: var(--sky); transform: translateY(-1px); }
+    .btn-light {
+      color: var(--blue2); font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .btn-light:hover { gap: 0.7rem; }
+    .btn-light::after { content: '→'; }
+
+    /* Hero right — photo card with CSS 3D float */
+    .hero-right {
+      position: relative; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--off2); overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover; background-position: center;
+      opacity: 0.12;
+    }
+    .hero-card {
+      position: relative; z-index: 1;
+      background: var(--white);
+      border-radius: 16px; padding: 2.5rem;
+      box-shadow: 0 25px 70px rgba(15,23,42,0.15), 0 8px 20px rgba(15,23,42,0.08);
+      width: 360px; max-width: 90%;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-12px) rotate(0.5deg); }
+      66% { transform: translateY(-6px) rotate(-0.3deg); }
+    }
+    .hero-card-photo {
+      width: 100%; height: 220px; object-fit: cover;
+      border-radius: 10px; margin-bottom: 1.5rem;
+      background: var(--off2);
+    }
+    .hero-card-title { font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 0.25rem; }
+    .hero-card-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .hero-card-stats { display: flex; gap: 0; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+    .hero-card-stat { flex: 1; text-align: center; border-right: 1px solid var(--border); }
+    .hero-card-stat:last-child { border-right: none; }
+    .hcs-num { font-size: 1.3rem; font-weight: 900; color: var(--blue2); }
+    .hcs-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+
+    /* CLIENTS / WHO WE HELP */
+    #who { padding: 6rem 2rem; background: var(--off); }
+    .who-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue2); margin-bottom: 0.65rem; }
+    .section-h2 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 900; letter-spacing: -0.025em; margin-bottom: 0.75rem; }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 540px; }
+    .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 3.5rem; }
+    .who-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.75rem 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .who-card:hover { border-color: var(--blue2); box-shadow: 0 8px 24px rgba(29,78,216,0.1); transform: translateY(-3px); }
+    .who-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .who-title { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+    .who-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* SERVICES */
+    #services { padding: 7rem 2rem; background: var(--white); }
+    .services-inner { max-width: 1100px; margin: 0 auto; }
+    .services-header { margin-bottom: 4rem; }
+    .services-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+    .svc {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 3rem 2.5rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .svc:hover { border-color: var(--blue2); box-shadow: 0 12px 40px rgba(29,78,216,0.1); }
+    .svc-num {
+      font-size: 4rem; font-weight: 900; color: var(--blue-lt);
+      line-height: 1; margin-bottom: 1.5rem;
+      /* CSS 3D perspective number */
+      transform: perspective(200px) rotateX(15deg);
+      transform-origin: bottom;
+      display: inline-block;
+    }
+    .svc-title { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-bottom: 0.75rem; }
+    .svc-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
+    .svc-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .svc-list li { font-size: 0.88rem; color: var(--dark); padding-left: 1.25rem; position: relative; }
+    .svc-list li::before { content: '✓'; position: absolute; left: 0; color: var(--blue2); font-weight: 700; }
+    .svc-tag {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: var(--blue-lt); color: var(--blue2);
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.3rem 0.75rem; border-radius: 20px;
+    }
+    .svc-price { margin-top: 2rem; color: var(--blue2); font-size: 0.88rem; font-weight: 700; }
+
+    /* LOUISVILLE PHOTO SECTION */
+    #louisville-section { position: relative; height: 440px; overflow: hidden; }
+    #louisville-section img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.4) saturate(0.8);
+    }
+    .louisville-caption {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: var(--white); padding: 2rem;
+    }
+    .louisville-caption h3 { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 900; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .louisville-caption h3 span { color: #60A5FA; }
+    .louisville-caption p { color: rgba(255,255,255,0.75); font-size: 1rem; max-width: 500px; line-height: 1.7; }
+
+    /* ABOUT */
+    #about { padding: 7rem 2rem; background: var(--off); }
+    .about-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .about-inner .section-tag { text-align: center; }
+    .about-inner h2 { font-size: clamp(1.6rem, 3.5vw, 2.5rem); font-weight: 900; margin-bottom: 2rem; letter-spacing: -0.02em; }
+    .about-inner p { color: var(--muted); font-size: 1.02rem; line-height: 1.85; margin-bottom: 1.1rem; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .about-inner strong { color: var(--navy); }
+    .about-photo-center {
+      width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
+      margin: 0 auto 2.5rem; display: block;
+      border: 4px solid var(--blue-lt); box-shadow: 0 8px 30px rgba(29,78,216,0.15);
+      background: var(--off2);
+    }
+    .about-cta { margin-top: 2rem; display: inline-block; }
+
+    /* CONTACT */
+    #contact { padding: 7rem 2rem; background: var(--navy); color: var(--white); }
+    .contact-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .contact-inner .section-tag { color: #60A5FA; }
+    .contact-inner h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .contact-inner .lead { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.7; max-width: 480px; margin: 0 auto 3rem; }
+    .contact-row { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+    .contact-chip {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      padding: 0.875rem 1.5rem; border-radius: 8px;
+      font-size: 0.9rem; color: var(--white);
+    }
+    .contact-chip .icon { font-size: 1.1rem; }
+    .btn-white {
+      background: var(--white); color: var(--navy); padding: 1rem 2.5rem;
+      border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-white:hover { background: var(--off2); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: #0A1220; padding: 2.5rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05); text-align: center;
+    }
+    .footer-logo { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+    .footer-logo span { color: #60A5FA; }
+    footer p { color: rgba(255,255,255,0.4); font-size: 0.78rem; margin-top: 0.3rem; }
+
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 9rem 1.5rem 4rem; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo"><span>Savior</span> Consulting Group</div>
+    <ul class="nav-links">
+      <li><a href="#who">Who We Help</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Free Consult</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-location">📍 Louisville, KY</div>
+      <h1 class="hero-h1">
+        Ops consulting.<br>
+        Web builds.<br>
+        <span class="blue">Real results.</span>
+      </h1>
+      <p class="hero-sub">
+        Savior Consulting Group helps franchise owners cut waste and run tighter kitchens — and builds clean websites for local businesses that need to be found online.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-solid">Book a Free Consult</a>
+        <a href="#services" class="btn-light">See services</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <img class="hero-card-photo"
+          src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
+          alt="Operations consulting in Louisville"
+          onerror="this.style.background='#F1F5F9'">
+        <div class="hero-card-title">Savior Consulting Group</div>
+        <div class="hero-card-sub">Louisville, KY · Operations &amp; Web</div>
+        <div class="hero-card-stats">
+          <div class="hero-card-stat">
+            <div class="hcs-num">10+</div>
+            <div class="hcs-label">Yrs ops</div>
+          </div>
+          <div class="hero-card-stat">
+            <div class="hcs-num">11</div>
+            <div class="hcs-label">Stores</div>
+          </div>
+          <div class="hero-card-stat">
+            <div class="hcs-num">$300</div>
+            <div class="hcs-label">Web start</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE HELP -->
+  <section id="who">
+    <div class="who-inner">
+      <div class="section-tag">Who We Help</div>
+      <h2 class="section-h2">Built for operators and local business owners.</h2>
+      <p class="section-sub">If you run a restaurant, franchise, or local service business in Louisville — we built this for you.</p>
+      <div class="who-grid">
+        <div class="who-card">
+          <div class="who-icon">🍔</div>
+          <div class="who-title">QSR Franchise Owners</div>
+          <div class="who-desc">Labor cost, food cost, team retention — we know exactly where the money goes in a franchise kitchen.</div>
+        </div>
+        <div class="who-card">
+          <div class="who-icon">🔧</div>
+          <div class="who-title">Plumbers & Electricians</div>
+          <div class="who-desc">Your customers are searching and not finding you. A clean one-page site changes that, fast.</div>
+        </div>
+        <div class="who-card">
+          <div class="who-icon">🏗️</div>
+          <div class="who-title">Contractors</div>
+          <div class="who-desc">Your work speaks for itself — your website should too. We build simple, professional sites that get calls.</div>
+        </div>
+        <div class="who-card">
+          <div class="who-icon">🏪</div>
+          <div class="who-title">Local Businesses</div>
+          <div class="who-desc">Any local business that needs a real web presence without paying an agency. That's what the $300 Launch Package is for.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="services-header">
+        <div class="section-tag">Services</div>
+        <h2 class="section-h2">Two services. One operator who knows both.</h2>
+        <p class="section-sub" style="color:var(--muted)">10+ years in franchise ops plus hands-on web builds for local businesses. We connect what's happening in your operations to what you show the world online.</p>
+      </div>
+      <div class="services-cards">
+
+        <div class="svc">
+          <div class="svc-tag">For Restaurant Operators</div>
+          <div class="svc-num">01</div>
+          <div class="svc-title">Operations Consulting</div>
+          <p class="svc-desc">You're probably losing money in three places you haven't looked yet. I spent 10+ years inside QSR kitchens across 11 franchise locations. I've fixed this kind of problem before — and I can help you fix it too.</p>
+          <ul class="svc-list">
+            <li>Labor scheduling & cost reduction</li>
+            <li>Team retention & leadership development</li>
+            <li>Operations audits & SOP writing</li>
+            <li>Food cost controls & waste reduction</li>
+            <li>Multi-unit franchisee support</li>
+          </ul>
+        </div>
+
+        <div class="svc">
+          <div class="svc-tag">For Local Businesses</div>
+          <div class="svc-num">02</div>
+          <div class="svc-title">Website Design & Build</div>
+          <p class="svc-desc">A professional website shouldn't cost thousands or take months. We build clean, fast, mobile-ready sites — with your domain, your email, and everything set up. No agency retainers on basic builds.</p>
+          <ul class="svc-list">
+            <li>One-page & multi-page site builds</li>
+            <li>Mobile-first, fast-loading design</li>
+            <li>Domain + professional email setup</li>
+            <li>No monthly fees on basic sites</li>
+            <li>Tradesmen, contractors, local QSR</li>
+          </ul>
+          <div class="svc-price">Starting at $300 Launch Package</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOUISVILLE PHOTO -->
+  <section id="louisville-section">
+    <img
+      src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=80"
+      alt="Louisville Kentucky city skyline"
+      onerror="this.src='https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1920&q=80'">
+    <div class="louisville-caption">
+      <h3>Proud to serve <span>Louisville, KY</span>.</h3>
+      <p>Local knowledge. Real industry experience. Honest pricing. That's what Savior Consulting Group brings to every engagement.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="section-tag">About Bobby</div>
+      <img class="about-photo-center"
+        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+        alt="Bobby Cline"
+        onerror="this.style.background='#E2E8F0'">
+      <h2>10+ years in the kitchen.<br>Now I help others run theirs.</h2>
+      <p>My name's Bobby Cline. I spent over a decade in restaurant operations — including years as <strong>Director of Operations over 11 Five Guys franchise stores</strong> in Kentucky. I'm still a GM at Store 2065 in Louisville.</p>
+      <p>I started Savior Consulting Group to bring that real-world ops experience to other franchise owners — and to help local businesses get the simple, professional web presence they deserve. <strong>Louisville-based. Honest pricing. In-person available.</strong></p>
+      <a href="#contact" class="btn-solid about-cta">Talk to Bobby</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-tag">Contact</div>
+      <h2>Let's have a real conversation.</h2>
+      <p class="lead">Free 30-minute consult. No pressure. Just an honest look at what's going on and whether we can help.</p>
+      <div class="contact-row">
+        <div class="contact-chip">
+          <span class="icon">📧</span>
+          bobby@saviorconsultinggroup.com
+        </div>
+        <div class="contact-chip">
+          <span class="icon">📞</span>
+          (502) 497-1478
+        </div>
+        <div class="contact-chip">
+          <span class="icon">📍</span>
+          Louisville, KY
+        </div>
+      </div>
+      <a href="mailto:bobby@saviorconsultinggroup.com" class="btn-white">Send an Email</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo"><span>Savior</span> Consulting Group</div>
+    <p>© 2026 Savior Consulting Group · Louisville, KY · saviorconsultinggroup.com</p>
+    <p>Operations Consulting &amp; Web Design for Local Business</p>
+  </footer>
+
+</body>
+</html>
